@@ -65,16 +65,8 @@ export default function SuiviChroniqueFeaturePage() {
                     <p className="text-xs text-gray-500">{item.label}</p>
                   </div>
                   <p className="text-2xl font-extrabold text-gray-900">{item.value} <span className="text-xs font-normal text-gray-400">{item.unit}</span></p>
-                  <span className="text-xs font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-full">✓ {t('chronic_page.normal_label')}</span>
                 </div>
               ))}
-            </div>
-            <div className="bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
-              <span className="text-2xl">✅</span>
-              <div>
-                <p className="font-semibold text-green-700 text-sm">{t('chronic_page.all_normal')}</p>
-                <p className="text-xs text-green-600">{t('chronic_page.next_check')}</p>
-              </div>
             </div>
           </div>
         </div>
@@ -139,29 +131,6 @@ export default function SuiviChroniqueFeaturePage() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-24 px-4 sm:px-6 bg-gray-50">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="text-2xl sm:text-3xl font-bold uppercase tracking-widest text-blue-600 mb-4 block">{t('chronic_page.section2_label')}</span>
-            <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-4">{t('chronic_page.section2_title')}</h2>
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto">{t('chronic_page.section2_desc')}</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              { icon: '🟢', title: t('chronic_page.level1_title'), desc: t('chronic_page.level1_desc'), color: 'border-green-200 bg-green-50' },
-              { icon: '🟡', title: t('chronic_page.level2_title'), desc: t('chronic_page.level2_desc'), color: 'border-yellow-200 bg-yellow-50' },
-              { icon: '🔴', title: t('chronic_page.level3_title'), desc: t('chronic_page.level3_desc'), color: 'border-red-200 bg-red-50' },
-            ].map((item, i) => (
-              <div key={i} className={`rounded-2xl p-6 border-2 ${item.color} text-center`}>
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="py-10 sm:py-24 px-4 sm:px-6 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 items-center">
@@ -169,9 +138,7 @@ export default function SuiviChroniqueFeaturePage() {
               <div className="grid grid-cols-2 gap-4">
                 {[
                   { value: '6', label: t('chronic_page.stat1_label') },
-                  { value: t('chronic_page.stat2_label'), label: '' },
-                  { value: '24/7', label: t('chronic_page.stat3_label') },
-                  { value: '100%', label: t('chronic_page.stat4_label') },
+                  { value: '7', label: t('landing.stats_languages') },
                 ].map((stat, i) => (
                   <div key={i} className="rounded-2xl p-6 text-center bg-white border-2 border-blue-200 shadow-md">
                     <p className="text-2xl font-extrabold mb-1" style={{background: 'linear-gradient(135deg, #009E88, #2B5EF8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>{stat.value}</p>

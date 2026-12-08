@@ -11,7 +11,6 @@ interface AsyncCase {
   specialty: string;
   chief_complaint: string;
   triage_level: string;
-  ai_summary: string;
   status: string;
   created_at: string;
 }
@@ -28,12 +27,6 @@ export default function AsyncCareDoctorPage() {
     fr: 'fr-FR', en: 'en-US', es: 'es-ES', pt: 'pt-BR', cr: 'fr-FR', ar: 'ar-SA',
   };
   const dateLocale = localeMap[locale] || 'fr-FR';
-
-  const triageConfig: Record<string, { color: string; bg: string; label: string }> = {
-    async: { color: 'text-green-600', bg: 'bg-green-50', label: t('async.triage_async') },
-    video: { color: 'text-orange-600', bg: 'bg-orange-50', label: t('async.triage_video') },
-    emergency: { color: 'text-red-600', bg: 'bg-red-50', label: t('async.triage_emergency') },
-  };
 
   useEffect(() => { fetchCases(); }, []);
 
@@ -115,9 +108,6 @@ export default function AsyncCareDoctorPage() {
                   <div className="flex items-start justify-between gap-4 mb-3">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${triageConfig[c.triage_level]?.bg} ${triageConfig[c.triage_level]?.color}`}>
-                          {triageConfig[c.triage_level]?.label}
-                        </span>
                         <span className="text-xs text-gray-400">{new Date(c.created_at).toLocaleString(dateLocale)}</span>
                       </div>
                       <p className="font-bold text-gray-900 mb-1">{c.chief_complaint}</p>
@@ -125,19 +115,12 @@ export default function AsyncCareDoctorPage() {
                     </div>
                   </div>
 
-                  {c.ai_summary && (
-                    <div className="bg-blue-50 rounded-xl p-3 mb-4">
-                      <p className="text-xs font-semibold text-blue-600 mb-1">🤖 {t('async.ai_summary')}</p>
-                      <p className="text-sm text-blue-800">{c.ai_summary}</p>
-                    </div>
-                  )}
-
                   <div className="flex gap-2">
                     <button onClick={() => setSelectedCase(selectedCase?.id === c.id ? null : c)} className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl text-sm font-semibold transition-colors">
                       {selectedCase?.id === c.id ? t('async.cancel') : t('async.respond')}
                     </button>
                     <button onClick={() => handleEscalate(c.id)} className="border border-gray-300 px-4 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-50 transition-colors">
-                      📹 {t('async.escalate')}
+                      {t('async.escalate')}
                     </button>
                   </div>
                 </div>

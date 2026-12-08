@@ -17,7 +17,6 @@ interface PatientOverview {
     weight: number | null;
     temperature: number | null;
   } | null;
-  unread_alerts: number;
 }
 
 export default function ChronicDoctorPage() {
@@ -42,18 +41,6 @@ export default function ChronicDoctorPage() {
     } finally {
       setLoading(false);
     }
-  }
-
-  function getStatusColor(alerts: number) {
-    if (alerts === 0) return 'bg-green-50 border-green-200';
-    if (alerts <= 2) return 'bg-orange-50 border-orange-200';
-    return 'bg-red-50 border-red-200';
-  }
-
-  function getStatusIcon(alerts: number) {
-    if (alerts === 0) return '✅';
-    if (alerts <= 2) return '⚠️';
-    return '🚨';
   }
 
   return (
@@ -88,15 +75,11 @@ export default function ChronicDoctorPage() {
         ) : (
           <div className="space-y-4">
             {patients.map(p => (
-              <div key={p.patient_id} className={`rounded-2xl border-2 p-6 ${getStatusColor(p.unread_alerts)}`}>
+              <div key={p.patient_id} className={`rounded-2xl border border-gray-200 bg-white p-6`}>
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">{getStatusIcon(p.unread_alerts)}</span>
                     <div>
                       <p className="font-semibold text-gray-900">{t('chronic.patient')} {p.patient_id.substring(0, 8)}...</p>
-                      {p.unread_alerts > 0 && (
-                        <span className="text-xs font-bold text-red-600">{p.unread_alerts} {t('chronic.unread_alerts')}</span>
-                      )}
                     </div>
                   </div>
                   {p.latest_record && (

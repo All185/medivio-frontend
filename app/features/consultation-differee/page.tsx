@@ -167,12 +167,9 @@ export default function ConsultationDiffereeFeaturePage() {
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 items-center">
             <div className="order-2 md:order-1">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 max-w-xs">
                 {[
-                  { value: '< 24h', label: t('async_page.stat1_label') },
-                  { value: '100%', label: t('async_page.stat2_label') },
-                  { value: '24/7', label: t('async_page.stat3_label') },
-                  { value: 'HDS', label: t('async_page.stat4_label') },
+                  { value: '7', label: t('landing.stats_languages') },
                 ].map((stat, i) => (
                   <div key={i} className="rounded-2xl p-6 text-center bg-white border-2 border-blue-200 shadow-md">
                     <p className="text-2xl font-extrabold mb-1" style={{background: 'linear-gradient(135deg, #009E88, #2B5EF8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>{stat.value}</p>

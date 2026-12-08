@@ -175,9 +175,7 @@ export default function TeleconsultationFeaturePage() {
               <div className="grid grid-cols-2 gap-4">
                 {[
                   { value: 'HD', label: t('teleconsult_page.stat1_label') },
-                  { value: 'E2E', label: t('teleconsult_page.stat2_label') },
-                  { value: '< 5min', label: t('teleconsult_page.stat3_label') },
-                  { value: 'RGPD', label: t('teleconsult_page.stat4_label') },
+                  { value: '7', label: t('landing.stats_languages') },
                 ].map((stat, i) => (
                   <div key={i} className="rounded-2xl p-6 text-center bg-white border-2 border-blue-200 shadow-md">
                     <p className="text-3xl font-extrabold mb-1" style={{background: 'linear-gradient(135deg, #009E88, #2B5EF8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>{stat.value}</p>

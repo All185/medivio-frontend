@@ -1,7 +1,7 @@
 {
   "name": "Medivio",
   "short_name": "Medivio",
-  "description": "La télémédecine augmentée par l'IA",
+  "description": "Plateforme de télémédecine",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

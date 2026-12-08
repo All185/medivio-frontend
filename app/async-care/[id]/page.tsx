@@ -12,8 +12,6 @@ interface AsyncCase {
   symptoms: string[];
   questionnaire_answers: Record<string, string>;
   triage_level: string;
-  triage_reason: string;
-  ai_summary: string;
   status: string;
   doctor_response: string | null;
   created_at: string;
@@ -32,12 +30,6 @@ export default function AsyncCaseDetailPage() {
     fr: 'fr-FR', en: 'en-US', es: 'es-ES', pt: 'pt-BR', cr: 'fr-FR', ar: 'ar-SA',
   };
   const dateLocale = localeMap[locale] || 'fr-FR';
-
-  const triageConfig: Record<string, { color: string; bg: string; label: string }> = {
-    async: { color: 'text-green-600', bg: 'bg-green-50 border-green-200', label: t('async.triage_async') },
-    video: { color: 'text-orange-600', bg: 'bg-orange-50 border-orange-200', label: t('async.triage_video') },
-    emergency: { color: 'text-red-600', bg: 'bg-red-50 border-red-200', label: t('async.triage_emergency') },
-  };
 
   useEffect(() => { fetchCase(); }, [id]);
 
@@ -74,27 +66,10 @@ export default function AsyncCaseDetailPage() {
         <div className="bg-white rounded-2xl border border-gray-200 p-6">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-2xl font-bold text-gray-900">{caseData.chief_complaint}</h1>
-            <span className={`text-xs font-bold px-3 py-1 rounded-full border ${triageConfig[caseData.triage_level]?.color} ${triageConfig[caseData.triage_level]?.bg}`}>
-              {triageConfig[caseData.triage_level]?.label}
-            </span>
           </div>
           <p className="text-sm text-blue-600 font-medium mb-2">{caseData.specialty}</p>
           <p className="text-xs text-gray-400">{new Date(caseData.created_at).toLocaleString(dateLocale)}</p>
-          {caseData.triage_reason && (
-            <div className="mt-4 bg-gray-50 rounded-xl p-3">
-              <p className="text-xs text-gray-500 mb-1">{t('async.triage_reason')}</p>
-              <p className="text-sm text-gray-700">{caseData.triage_reason}</p>
-            </div>
-          )}
         </div>
-
-        {/* Resume IA */}
-        {caseData.ai_summary && (
-          <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6">
-            <p className="text-xs font-semibold text-blue-600 mb-2">🤖 {t('async.ai_summary')}</p>
-            <p className="text-sm text-blue-800">{caseData.ai_summary}</p>
-          </div>
-        )}
 
         {/* Symptomes */}
         {caseData.symptoms.length > 0 && (
@@ -134,15 +109,13 @@ export default function AsyncCaseDetailPage() {
           </div>
         )}
 
-        {caseData.triage_level === 'emergency' && (
-          <button onClick={() => router.push('/emergency')} className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-2xl transition-colors">
-            🚨 {t('async.go_emergency')}
-          </button>
-        )}
+        <a href="tel:15" className="block w-full bg-red-600 hover:bg-red-700 text-white text-center font-bold py-4 rounded-2xl transition-colors">
+          {t('async.call15')}
+        </a>
 
         {caseData.triage_level === 'video' && (
           <button onClick={() => router.push('/appointments/new')} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl transition-colors">
-            📹 {t('async.book_video')}
+            {t('async.book_video')}
           </button>
         )}
       </div>

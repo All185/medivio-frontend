@@ -18,7 +18,7 @@ export default function PrivacyPage() {
 
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Politique de confidentialité</h1>
-        <p className="text-gray-400 text-sm mb-12">Dernière mise à jour : octobre 2026</p>
+        <p className="text-gray-400 text-sm mb-12">Dernière mise à jour : décembre 2026</p>
 
         <div className="space-y-10 text-gray-600 leading-relaxed">
           <section>
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
             <p>Vos données ne sont jamais vendues à des tiers. Elles peuvent être partagées avec :</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> Les professionnels de santé avec qui vous consultez</li>
-              <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> Nos prestataires techniques (Supabase, Vercel, Render, Daily.co, Stripe, Resend) dans le cadre strict de leurs missions</li>
+              <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> Nos prestataires techniques (Supabase, Vercel, Render, Daily.co, Stripe, Resend, Sentry) dans le cadre strict de leurs missions</li>
             </ul>
           </section>
 

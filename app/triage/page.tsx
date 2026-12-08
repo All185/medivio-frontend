@@ -1,23 +1,31 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { useLanguage } from '@/contexts/LanguageContext'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 
-interface TriageResult {
-  summary:         string
-  urgency_level:   string
-  recommendations: string
+interface Appointment {
+  id:           string
+  doctor_name:  string | null
+  scheduled_at: string
+  status:       string
+}
+
+const localeMap: Record<string, string> = {
+  fr: 'fr-FR', en: 'en-GB', es: 'es-ES', ar: 'ar-SA',
 }
 
 export default function TriagePage() {
   const router = useRouter()
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
+  const dateLocale = localeMap[locale] || 'fr-FR'
   const [loading, setLoading] = useState(false)
+  const [appointments, setAppointments] = useState<Appointment[]>([])
+  const [loadingAppointments, setLoadingAppointments] = useState(true)
   const [error, setError] = useState('')
-  const [result, setResult] = useState<TriageResult | null>(null)
+  const [sent, setSent] = useState(false)
   const [form, setForm] = useState({
     appointment_id:  '',
     symptoms:        '',
@@ -26,37 +34,49 @@ export default function TriagePage() {
     medical_history: '',
   })
 
+  useEffect(() => {
+    const loadAppointments = async () => {
+      try {
+        const res = await api.get('/appointments/')
+        // Rendez-vous à venir (ou commencés depuis moins de 2 h), du plus proche au plus lointain
+        const limit = Date.now() - 2 * 60 * 60 * 1000
+        const upcoming = (res.data as Appointment[])
+          .filter(a => (a.status === 'pending' || a.status === 'confirmed') && new Date(a.scheduled_at).getTime() >= limit)
+          .sort((a, b) => new Date(a.scheduled_at).getTime() - new Date(b.scheduled_at).getTime())
+        setAppointments(upcoming)
+        const wanted = new URLSearchParams(window.location.search).get('appointment_id')
+        const initial = upcoming.find(a => a.id === wanted) || upcoming[0]
+        if (initial) setForm(f => ({ ...f, appointment_id: initial.id }))
+      } catch {
+        setError(t('auth.error'))
+      } finally {
+        setLoadingAppointments(false)
+      }
+    }
+    loadAppointments()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const appointmentLabel = (a: Appointment) => {
+    const date = new Date(a.scheduled_at)
+    const when = `${date.toLocaleDateString(dateLocale, { weekday: 'short', day: 'numeric', month: 'short' })} ${date.toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })}`
+    return a.doctor_name ? `${when} · ${a.doctor_name}` : when
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError('')
-    setResult(null)
+    setSent(false)
 
     try {
-      const res = await api.post('/triage/', form)
-      setResult(res.data)
+      await api.post('/triage/', form)
+      setSent(true)
     } catch (err: any) {
-      setError(err.response?.data?.detail || t('auth.error'))
+      const detail = err.response?.data?.detail
+      setError(typeof detail === 'string' ? detail : t('auth.error'))
     } finally {
       setLoading(false)
-    }
-  }
-
-  const urgencyColor = (level: string) => {
-    switch (level) {
-      case 'high':   return 'bg-red-50 border-red-200 text-red-700'
-      case 'medium': return 'bg-yellow-50 border-yellow-200 text-yellow-700'
-      case 'low':    return 'bg-green-50 border-green-200 text-green-700'
-      default:       return 'bg-gray-50 border-gray-200 text-gray-700'
-    }
-  }
-
-  const urgencyLabel = (level: string) => {
-    switch (level) {
-      case 'high':   return `🔴 ${t('triage.urgencyHigh')}`
-      case 'medium': return `🟡 ${t('triage.urgencyMedium')}`
-      case 'low':    return `🟢 ${t('triage.urgencyLow')}`
-      default:       return level
     }
   }
 
@@ -84,13 +104,16 @@ export default function TriagePage() {
       <main className="max-w-lg mx-auto px-6 py-8">
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-1">
-            <img src="/icons/robot_full-removebg-preview.png" alt="" style={{ width: 48, height: 48, objectFit: 'contain' }} />
+            <img src="/icons/notes_full-removebg.png" alt="" style={{ width: 48, height: 48, objectFit: 'contain' }} />
             <h2 className="text-2xl font-bold text-gray-900">{t('triage.title')}</h2>
           </div>
           <p className="text-gray-500 text-sm mt-1">{t('triage.subtitle')}</p>
           <div className="mt-3 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800 flex gap-2">
             <span className="mt-0.5">⚠️</span>
-            <span><strong>{t('triage.disclaimerTitle')}</strong> {t('triage.disclaimer')}</span>
+            <span>
+              <strong>{t('triage.disclaimerTitle')}</strong> {t('triage.disclaimer')}{' '}
+              <a href="tel:15" className="font-bold underline">{t('triage.call15')}</a>
+            </span>
           </div>
         </div>
 
@@ -100,18 +123,18 @@ export default function TriagePage() {
           </div>
         )}
 
-        {result && (
-          <div className={`border rounded-2xl p-6 mb-6 animate-fade-in ${urgencyColor(result.urgency_level)}`}>
-            <h3 className="font-bold text-lg mb-4">{urgencyLabel(result.urgency_level)}</h3>
-            <div className="space-y-4">
-              <div className="bg-white bg-opacity-60 rounded-xl p-4">
-                <p className="font-semibold text-sm mb-1">{t('triage.summary')}</p>
-                <p className="text-sm">{result.summary}</p>
-              </div>
-              <div className="bg-white bg-opacity-60 rounded-xl p-4">
-                <p className="font-semibold text-sm mb-1">{t('triage.recommendations')}</p>
-                <p className="text-sm">{result.recommendations}</p>
-              </div>
+        {sent && (
+          <div className="border border-green-200 bg-green-50 text-green-800 rounded-2xl p-6 mb-6 animate-fade-in">
+            <h3 className="font-bold text-lg mb-2">{t('triage.sentTitle')}</h3>
+            <p className="text-sm mb-4">{t('triage.sentDesc')}</p>
+            <div className="bg-white bg-opacity-60 rounded-xl p-4 space-y-2">
+              <p className="font-semibold text-sm">{t('triage.recap')}</p>
+              <p className="text-sm"><span className="font-medium">{t('triage.symptoms')} :</span> {form.symptoms}</p>
+              <p className="text-sm"><span className="font-medium">{t('triage.duration')} :</span> {form.duration}</p>
+              <p className="text-sm"><span className="font-medium">{t('triage.severity')} :</span> {form.severity}/10</p>
+              {form.medical_history && (
+                <p className="text-sm"><span className="font-medium">{t('triage.history')} :</span> {form.medical_history}</p>
+              )}
             </div>
             <button
               onClick={() => router.push('/dashboard')}
@@ -122,20 +145,33 @@ export default function TriagePage() {
           </div>
         )}
 
-        {!result && (
+        {!sent && !loadingAppointments && !error && appointments.length === 0 && (
+          <div className="card p-6 text-center">
+            <p className="text-sm text-gray-600 mb-4">{t('triage.noAppointment')}</p>
+            <button onClick={() => router.push('/appointments/new')} className="btn-primary w-full py-3 text-base">
+              {t('triage.bookAppointment')}
+            </button>
+          </div>
+        )}
+
+        {!sent && appointments.length > 0 && (
           <div className="card p-6">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
                   {t('triage.appointmentId')}
                 </label>
-                <input
-                  type="text"
+                <select
                   required
                   value={form.appointment_id}
                   onChange={(e) => setForm({ ...form, appointment_id: e.target.value })}
                   className="input-field"
-                />
+                >
+                  <option value="" disabled>{t('triage.appointmentSelect')}</option>
+                  {appointments.map((a) => (
+                    <option key={a.id} value={a.id}>{appointmentLabel(a)}</option>
+                  ))}
+                </select>
               </div>
 
               <div>

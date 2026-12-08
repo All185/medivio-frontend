@@ -36,12 +36,6 @@ export default function AsyncCarePage() {
     closed: { color: 'text-gray-500', bg: 'bg-gray-50 border-gray-200', label: t('async.status_closed'), icon: '🔒' },
   };
 
-  const triageConfig: Record<string, { color: string; label: string }> = {
-    async: { color: 'text-green-600', label: t('async.triage_async') },
-    video: { color: 'text-orange-600', label: t('async.triage_video') },
-    emergency: { color: 'text-red-600', label: t('async.triage_emergency') },
-  };
-
   useEffect(() => { fetchCases(); }, []);
 
   async function fetchCases() {
@@ -103,9 +97,6 @@ export default function AsyncCarePage() {
                       <span className="text-lg">{statusConfig[c.status]?.icon}</span>
                       <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${statusConfig[c.status]?.color}`}>
                         {statusConfig[c.status]?.label}
-                      </span>
-                      <span className={`text-xs font-medium ${triageConfig[c.triage_level]?.color}`}>
-                        {triageConfig[c.triage_level]?.label}
                       </span>
                     </div>
                     <p className="font-semibold text-gray-900 mb-1">{c.chief_complaint}</p>

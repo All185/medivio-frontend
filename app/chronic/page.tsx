@@ -19,22 +19,13 @@ interface VitalRecord {
   notes: string | null;
 }
 
-interface Alert {
-  id: string;
-  alert_type: string;
-  severity: string;
-  message: string;
-  created_at: string;
-}
-
 export default function ChronicPage() {
   const { t, locale } = useLanguage();
   const [records, setRecords] = useState<VitalRecord[]>([]);
-  const [alerts, setAlerts] = useState<Alert[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [newAlerts, setNewAlerts] = useState<Alert[]>([]);
+  const [saved, setSaved] = useState(false);
 
   const localeMap: Record<string, string> = {
     fr: 'fr-FR', en: 'en-US', es: 'es-ES', pt: 'pt-BR', cr: 'fr-FR', ar: 'ar-SA',
@@ -58,12 +49,8 @@ export default function ChronicPage() {
     try {
       const token = localStorage.getItem('access_token');
       const headers = { 'Authorization': `Bearer ${token}` };
-      const [vitalsRes, alertsRes] = await Promise.all([
-        fetch('/api/chronic/vitals', { headers }),
-        fetch('/api/chronic/alerts', { headers }),
-      ]);
+      const vitalsRes = await fetch('/api/chronic/vitals', { headers });
       if (vitalsRes.ok) setRecords(await vitalsRes.json());
-      if (alertsRes.ok) setAlerts(await alertsRes.json());
     } finally {
       setLoading(false);
     }
@@ -83,8 +70,7 @@ export default function ChronicPage() {
         body: JSON.stringify(body),
       });
       if (res.ok) {
-        const data = await res.json();
-        setNewAlerts(data.alerts);
+        setSaved(true);
         setForm({ blood_pressure_systolic: '', blood_pressure_diastolic: '', heart_rate: '', oxygen_saturation: '', blood_glucose: '', weight: '', temperature: '', notes: '' });
         setShowForm(false);
         fetchData();
@@ -93,18 +79,6 @@ export default function ChronicPage() {
       setSubmitting(false);
     }
   }
-
-  async function handleReadAlert(id: string) {
-    const token = localStorage.getItem('access_token');
-    await fetch(`/api/chronic/alerts/${id}/read`, { method: 'PATCH', headers: { 'Authorization': `Bearer ${token}` } });
-    setAlerts(prev => prev.filter(a => a.id !== id));
-  }
-
-  const severityConfig: Record<string, { color: string; bg: string; icon: string }> = {
-    info: { color: 'text-blue-600', bg: 'bg-blue-50 border-blue-200', icon: 'ℹ️' },
-    warning: { color: 'text-orange-600', bg: 'bg-orange-50 border-orange-200', icon: '⚠️' },
-    critical: { color: 'text-red-600', bg: 'bg-red-50 border-red-200', icon: '🚨' },
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -133,32 +107,9 @@ export default function ChronicPage() {
           </button>
         </div>
 
-        {/* Alertes actives */}
-        {alerts.length > 0 && (
-          <div className="space-y-3 mb-6">
-            {alerts.map(alert => (
-              <div key={alert.id} className={`rounded-2xl border-2 p-4 flex items-start justify-between gap-4 ${severityConfig[alert.severity]?.bg}`}>
-                <div className="flex items-start gap-3">
-                  <span className="text-xl">{severityConfig[alert.severity]?.icon}</span>
-                  <p className={`text-sm font-medium ${severityConfig[alert.severity]?.color}`}>{alert.message}</p>
-                </div>
-                <button onClick={() => handleReadAlert(alert.id)} className="text-xs text-gray-400 hover:text-gray-600 whitespace-nowrap">✓</button>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Nouvelles alertes après saisie */}
-        {newAlerts.length > 0 && (
-          <div className="space-y-3 mb-6">
-            {newAlerts.map((alert, i) => (
-              <div key={i} className={`rounded-2xl border-2 p-4 ${severityConfig[alert.severity]?.bg}`}>
-                <div className="flex items-center gap-3">
-                  <span className="text-xl">{severityConfig[alert.severity]?.icon}</span>
-                  <p className={`text-sm font-medium ${severityConfig[alert.severity]?.color}`}>{alert.message}</p>
-                </div>
-              </div>
-            ))}
+        {saved && (
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 mb-6">
+            <p className="text-sm text-gray-700">{t('chronic.saved')}</p>
           </div>
         )}
 

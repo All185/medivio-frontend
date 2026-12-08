@@ -73,7 +73,7 @@ export default function PatientDashboard() {
 
   const services = [
     { icon: '/icons/calendar_full-removebg-preview.png',  label: t('dashboard.newAppointment'),        route: '/appointments/new' },
-    { icon: '/icons/robot_full-removebg-preview.png',     label: t('triage.title'),                    route: '/triage' },
+    { icon: '/icons/notes_full-removebg.png',     label: t('triage.title'),                    route: '/triage' },
     { icon: '/icons/filles_full-removebg-preview.png',    label: t('records.title'),                   route: '/records' },
     { icon: '/icons/hourglass_full-removebg-preview.png', label: t('waiting.button'),                  route: '/waiting' },
     { icon: '/icons/alert_full.png',                      label: t('emergency.title'),                 route: '/emergency' },

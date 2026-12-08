@@ -7,10 +7,9 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 
 interface SummaryResult {
-  diagnosis_summary: string
-  recommendations: string
-  suggested_prescription: string
-  follow_up: string
+  consultation_reason: string
+  elements_noted: string
+  follow_up_noted: string
   full_summary: string
 }
 
@@ -82,7 +81,7 @@ export default function SummaryPage() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  📝 {t('summary.notes')}
+                  {t('summary.notes')}
                 </label>
                 <textarea
                   required
@@ -96,7 +95,7 @@ export default function SummaryPage() {
 
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  🩺 {t('summary.symptoms')}
+                  {t('summary.symptoms')}
                 </label>
                 <textarea
                   rows={3}
@@ -109,7 +108,7 @@ export default function SummaryPage() {
 
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  ⏱️ {t('summary.duration')} : <span className="text-blue-600 font-bold">{form.consultation_duration} min</span>
+                  {t('summary.duration')} : <span className="text-blue-600 font-bold">{form.consultation_duration} min</span>
                 </label>
                 <input
                   type="range"
@@ -141,43 +140,31 @@ export default function SummaryPage() {
           </div>
         ) : (
           <div className="space-y-4 animate-fade-in">
+            <p className="text-sm text-gray-500">{t('summary.draftNotice')}</p>
+
+            {result.consultation_reason && (
             <div className="card p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">🔬</div>
-                <p className="font-semibold text-gray-700">{t('summary.diagnosisSummary')}</p>
-              </div>
-              <p className="text-gray-800 leading-relaxed">{result.diagnosis_summary}</p>
+              <p className="font-semibold text-gray-700 mb-3">{t('summary.reason')}</p>
+              <p className="text-gray-800 leading-relaxed">{result.consultation_reason}</p>
             </div>
+            )}
+
+            {result.elements_noted && (
+            <div className="card p-6">
+              <p className="font-semibold text-gray-700 mb-3">{t('summary.elements')}</p>
+              <p className="text-gray-800 leading-relaxed">{result.elements_noted}</p>
+            </div>
+            )}
+
+            {result.follow_up_noted && (
+            <div className="card p-6">
+              <p className="font-semibold text-gray-700 mb-3">{t('summary.followUp')}</p>
+              <p className="text-gray-800 leading-relaxed">{result.follow_up_noted}</p>
+            </div>
+            )}
 
             <div className="card p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">✅</div>
-                <p className="font-semibold text-gray-700">{t('summary.recommendations')}</p>
-              </div>
-              <p className="text-gray-800 leading-relaxed">{result.recommendations}</p>
-            </div>
-
-            <div className="card p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center">💊</div>
-                <p className="font-semibold text-gray-700">{t('summary.prescription')}</p>
-              </div>
-              <p className="text-gray-800 leading-relaxed">{result.suggested_prescription}</p>
-            </div>
-
-            <div className="card p-6">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center">📅</div>
-                <p className="font-semibold text-gray-700">{t('summary.followUp')}</p>
-              </div>
-              <p className="text-gray-800 leading-relaxed">{result.follow_up}</p>
-            </div>
-
-            <div className="card p-6 bg-gray-50">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">📄</div>
-                <p className="font-semibold text-gray-700">{t('summary.fullSummary')}</p>
-              </div>
+              <p className="font-semibold text-gray-700 mb-3">{t('summary.fullSummary')}</p>
               <p className="text-gray-800 leading-relaxed">{result.full_summary}</p>
             </div>
 
