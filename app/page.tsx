@@ -83,18 +83,6 @@ export default function RootPage() {
               {t('landing.login')}
             </button>
           </div>
-          <figure className="max-w-4xl mx-auto mt-12 mb-0">
-            <Image
-              src="/images/tartane-crepuscule.webp"
-              alt={t('landing.hero_photo_alt')}
-              width={1280}
-              height={560}
-              sizes="(min-width: 896px) 896px, 100vw"
-              loading="eager"
-              className="w-full h-auto rounded-2xl"
-            />
-            <figcaption className="text-sm text-gray-500 mt-3">Tartane, La Trinité, Martinique</figcaption>
-          </figure>
         </div>
       </section>
 
