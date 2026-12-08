@@ -636,7 +636,8 @@
     "why_home_title": "Consultez depuis chez vous",
     "why_home_desc": "Plus besoin de vous déplacer. Accédez à un médecin en vidéo où que vous soyez, quand vous en avez besoin.",
     "learn_more": "En savoir plus →",
-    "contact_cta": "Nous contacter"
+    "contact_cta": "Nous contacter",
+    "hero_photo_alt": "Baie de Tartane au crépuscule, ponton en bois et palmiers en silhouette"
   },
   "triage_page": {
     "badge": "Préparer ma consultation",
@@ -980,7 +981,8 @@
     "cta_title": "Rejoignez Medivio",
     "cta_desc": "Que vous soyez patient ou professionnel de santé, Medivio est fait pour vous.",
     "cta_start": "Commencer gratuitement",
-    "cta_contact": "Nous contacter"
+    "cta_contact": "Nous contacter",
+    "origin_photo_alt": "Ruines du Château Dubuc dominant la mangrove et la baie"
   },
   "demande_acces": {
     "badge": "Accès gratuit — 3 mois",
