@@ -641,7 +641,8 @@
     "why_home_title": "Consult from home",
     "why_home_desc": "No need to travel. Access a doctor by video wherever you are, whenever you need.",
     "learn_more": "Learn more →",
-    "contact_cta": "Contact us"
+    "contact_cta": "Contact us",
+    "hero_photo_alt": "Tartane bay at dusk, wooden pier and palm trees in silhouette"
   },
   "triage_page": {
     "badge": "Prepare my consultation",
@@ -982,7 +983,8 @@
     "cta_title": "Join Medivio",
     "cta_desc": "Whether you are a patient or a healthcare professional, Medivio is made for you.",
     "cta_start": "Get started for free",
-    "cta_contact": "Contact us"
+    "cta_contact": "Contact us",
+    "origin_photo_alt": "Ruins of Château Dubuc overlooking the mangrove and the bay"
   },
   "demande_acces": {
     "badge": "Free access — 3 months",
