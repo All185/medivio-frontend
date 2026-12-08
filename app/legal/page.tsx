@@ -18,18 +18,18 @@ export default function LegalPage() {
 
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Mentions légales</h1>
-        <p className="text-gray-400 text-sm mb-12">Dernière mise à jour : octobre 2026</p>
+        <p className="text-gray-400 text-sm mb-12">Dernière mise à jour : décembre 2026</p>
 
         <div className="space-y-10 text-gray-600 leading-relaxed">
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-3">Éditeur du site</h2>
             <p>Medivio est une plateforme de télémédecine éditée par :</p>
             <div className="bg-gray-50 rounded-xl p-4 mt-3 text-sm space-y-1">
-              <p><strong>Raison sociale :</strong> Medivio</p>
-              <p><strong>Forme juridique :</strong> En cours de constitution</p>
+              <p><strong>Nom du service :</strong> Medivio</p>
+              <p><strong>Statut :</strong> structure juridique en cours de constitution. Le service est pour l'instant édité à titre personnel.</p>
+              <p><strong>Immatriculation :</strong> non encore effectuée. Le numéro SIRET sera indiqué ici dès son attribution.</p>
               <p><strong>Adresse :</strong> Cité Alizés Acaccia A3 — 97220 La Trinité, Martinique</p>
               <p><strong>Email :</strong> contact@medivio.care</p>
-              <p><strong>Directeur de publication :</strong> Allan</p>
             </div>
           </section>
 
@@ -38,7 +38,7 @@ export default function LegalPage() {
             <div className="bg-gray-50 rounded-xl p-4 text-sm space-y-1">
               <p><strong>Frontend :</strong> Vercel Inc. — 340 Pine Street, San Francisco, CA 94104, États-Unis</p>
               <p><strong>Backend :</strong> Render — 525 Brannan St, San Francisco, CA 94107, États-Unis</p>
-              <p><strong>Base de données :</strong> Supabase — 970 Toa Payoh North, Singapour</p>
+              <p><strong>Base de données :</strong> Supabase — 970 Toa Payoh North, Singapour (données hébergées sur AWS, région eu-west-3, Paris)</p>
             </div>
           </section>
 

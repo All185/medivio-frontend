@@ -9,8 +9,6 @@ interface Emergency {
   id: string;
   symptoms: string;
   pain_level: number;
-  level: string;
-  recommendation: string;
   handled: boolean;
   created_at: string;
 }
@@ -19,12 +17,6 @@ export default function EmergencyListPage() {
   const { t } = useLanguage();
   const [emergencies, setEmergencies] = useState<Emergency[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const levelConfig: Record<string, { color: string; bg: string; label: string }> = {
-    critical: { color: 'text-red-600', bg: 'bg-red-50 border-red-200', label: t('emergency.level_critical') },
-    urgent: { color: 'text-orange-500', bg: 'bg-orange-50 border-orange-200', label: t('emergency.level_urgent') },
-    standard: { color: 'text-green-600', bg: 'bg-green-50 border-green-200', label: t('emergency.level_standard') },
-  };
 
   useEffect(() => {
     fetchEmergencies();
@@ -85,18 +77,14 @@ export default function EmergencyListPage() {
         ) : (
           <div className="space-y-4">
             {emergencies.map(e => (
-              <div key={e.id} className={`rounded-2xl border p-6 ${levelConfig[e.level]?.bg || 'bg-white border-gray-200'}`}>
+              <div key={e.id} className="rounded-2xl border border-gray-200 bg-white p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${levelConfig[e.level]?.color || ''}`}>
-                        {levelConfig[e.level]?.label || e.level}
-                      </span>
                       <span className="text-xs text-gray-400">{t('emergency.list_pain')} : {e.pain_level}/10</span>
                       <span className="text-xs text-gray-400">{new Date(e.created_at).toLocaleString('fr-FR')}</span>
                     </div>
                     <p className="text-sm text-gray-700 mb-1"><span className="font-medium">{t('emergency.list_symptoms')} :</span> {e.symptoms}</p>
-                    <p className="text-sm text-gray-600"><span className="font-medium">{t('emergency.list_recommendation')} :</span> {e.recommendation}</p>
                   </div>
                   <button onClick={() => handleMarkHandled(e.id)} className="text-xs bg-white border border-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-50 whitespace-nowrap">
                     {t('emergency.list_mark_handled')}

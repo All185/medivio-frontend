@@ -39,26 +39,12 @@ export default function AboutPage() {
 
       <section className="py-10 sm:py-20 px-4 sm:px-6 bg-white">
         <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
+          <div className="max-w-2xl mx-auto">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-blue-500 mb-3 block">{t('about_page.section1_label')}</span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">{t('about_page.section1_title')}</h2>
               <p className="text-gray-600 leading-relaxed mb-4">{t('about_page.section1_p1')}</p>
               <p className="text-gray-600 leading-relaxed">{t('about_page.section1_p2')}</p>
-            </div>
-            <div className="bg-gradient-to-br from-blue-50 to-teal-50 rounded-3xl p-8 border border-blue-100">
-              <div className="space-y-4">
-                {[
-                  { value: t('about_page.stat1_value'), label: t('about_page.stat1_label') },
-                  { value: t('about_page.stat2_value'), label: t('about_page.stat2_label') },
-                  { value: t('about_page.stat3_value'), label: t('about_page.stat3_label') },
-                ].map((item, i) => (
-                  <div key={i} className="bg-white rounded-2xl p-5 shadow-sm">
-                    <p className="text-3xl font-extrabold mb-1" style={{background: 'linear-gradient(135deg, #009E88, #2B5EF8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>{item.value}</p>
-                    <p className="text-sm text-gray-500">{item.label}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>

@@ -19,8 +19,6 @@ interface Specialist {
 
 interface MatchResult {
   specialty: string;
-  urgency: string;
-  reason: string;
   specialists: Specialist[];
 }
 
@@ -30,12 +28,6 @@ export default function MarketplaceMatchPage() {
   const [symptoms, setSymptoms] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<MatchResult | null>(null);
-
-  const urgencyConfig: Record<string, { color: string; label: string; bg: string }> = {
-    low: { color: 'text-green-600', bg: 'bg-green-50 border-green-200', label: t('marketplace.urgency_low') },
-    medium: { color: 'text-orange-600', bg: 'bg-orange-50 border-orange-200', label: t('marketplace.urgency_medium') },
-    high: { color: 'text-red-600', bg: 'bg-red-50 border-red-200', label: t('marketplace.urgency_high') },
-  };
 
   async function handleMatch() {
     if (!symptoms.trim()) return;
@@ -89,21 +81,12 @@ export default function MarketplaceMatchPage() {
           </div>
         ) : (
           <div className="space-y-6">
-            {/* Résultat IA */}
-            <div className={`rounded-2xl border-2 p-6 ${urgencyConfig[result.urgency]?.bg}`}>
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="font-bold text-gray-900">{t('marketplace.recommended_specialty')}</h2>
-                <span className={`text-xs font-bold px-3 py-1 rounded-full border ${urgencyConfig[result.urgency]?.color}`}>
-                  {urgencyConfig[result.urgency]?.label}
-                </span>
-              </div>
-              <p className="text-xl font-bold text-blue-600 mb-2">{result.specialty}</p>
-              <p className="text-sm text-gray-600">{result.reason}</p>
-              {result.urgency === 'high' && (
-                <Link href="/emergency" className="block mt-4 text-center bg-red-600 hover:bg-red-700 text-white py-2 rounded-xl text-sm font-semibold transition-colors">
-                  {t('marketplace.go_emergency')}
-                </Link>
-              )}
+            <div className="rounded-2xl border border-gray-200 bg-white p-6">
+              <h2 className="font-bold text-gray-900 mb-3">{t('marketplace.recommended_specialty')}</h2>
+              <p className="text-xl font-bold text-blue-600 mb-4">{result.specialty}</p>
+              <a href="tel:15" className="block text-center bg-red-600 hover:bg-red-700 text-white py-2 rounded-xl text-sm font-semibold transition-colors">
+                {t('marketplace.call15')}
+              </a>
             </div>
 
             {/* Spécialistes recommandés */}

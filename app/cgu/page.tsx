@@ -18,7 +18,7 @@ export default function CguPage() {
 
       <div className="max-w-3xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Conditions Générales d'Utilisation</h1>
-        <p className="text-gray-400 text-sm mb-12">Dernière mise à jour : octobre 2026</p>
+        <p className="text-gray-400 text-sm mb-12">Dernière mise à jour : décembre 2026</p>
 
         <div className="space-y-10 text-gray-600 leading-relaxed">
           <section>
@@ -67,7 +67,7 @@ export default function CguPage() {
             <ul className="mt-3 space-y-2 text-sm">
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> Ce résumé est <strong>strictement descriptif</strong> : il condense les éléments de la consultation sans formuler de diagnostic, sans suggérer de traitement et sans produire d'information médicale nouvelle.</li>
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> Il ne constitue <strong>en aucun cas un avis médical, un diagnostic ou une prescription</strong>, et ne saurait se substituer au jugement clinique du professionnel de santé.</li>
-              <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> Conformément à la position de l'ANSM sur la qualification des logiciels de santé, ce résumé n'est pas qualifié de dispositif médical au sens du règlement (UE) 2017/745 (MDR), sa finalité étant la documentation et non l'aide au diagnostic ou au traitement.</li>
+              <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> Medivio ne revendique aucune finalité diagnostique ou thérapeutique pour cette fonctionnalité : sa finalité déclarée est la documentation de la consultation.</li>
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> Le professionnel de santé demeure seul responsable de l'interprétation et de l'utilisation de ce résumé dans le cadre de la prise en charge de son patient.</li>
             </ul>
           </section>
@@ -104,10 +104,11 @@ export default function CguPage() {
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>Supabase</strong> (base de données, authentification) — hébergement AWS eu-west-3 (Paris)</li>
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>Vercel</strong> (hébergement frontend) — États-Unis, adhérent au DPF UE-États-Unis</li>
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>Render</strong> (hébergement backend) — États-Unis, adhérent au DPF UE-États-Unis</li>
-              <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>OpenAI</strong> (résumé IA) — États-Unis, adhérent au DPF UE-États-Unis ; traitement limité aux données de la consultation, sans entraînement sur vos données</li>
+              <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>Mistral AI</strong> (brouillon de compte-rendu à partir des notes du médecin et suggestion de spécialité) — société française ; traitement limité aux données saisies pour la fonctionnalité concernée</li>
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>Daily.co</strong> (vidéo) — États-Unis, adhérent au DPF UE-États-Unis</li>
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>Stripe</strong> (paiement) — États-Unis, adhérent au DPF UE-États-Unis</li>
               <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>Resend</strong> (emails transactionnels) — États-Unis, adhérent au DPF UE-États-Unis</li>
+              <li className="flex items-start gap-2"><span className="text-blue-500 mt-1">•</span> <strong>Sentry</strong> (suivi des erreurs techniques du site) — société américaine, adhérente au DPF UE-États-Unis, données stockées aux États-Unis ; les enregistrements d'écran associés aux erreurs masquent tout le texte et bloquent les médias</li>
             </ul>
             <p className="text-sm mb-3">Medivio est actuellement hébergé sur des infrastructures non certifiées HDS (Hébergeur de Données de Santé). Une migration vers un hébergeur certifié HDS est prévue avant tout déploiement institutionnel.</p>
 

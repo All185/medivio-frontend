@@ -14,11 +14,11 @@ const jakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Medivio — Télémédecine augmentée par l\'IA',
+    default: 'Medivio — Télémédecine',
     template: '%s | Medivio',
   },
-  description: 'Medivio est une plateforme de télémédecine augmentée par l\'IA. Téléconsultation vidéo, ordonnances numériques, triage IA et suivi chronique — accessible en 5 langues.',
-  keywords: ['télémédecine', 'téléconsultation', 'médecin en ligne', 'ordonnance numérique', 'santé numérique', 'IA médicale', 'telemedicine'],
+  description: 'Medivio est une plateforme de télémédecine. Téléconsultation vidéo, ordonnances numériques, préparation de consultation et suivi chronique, accessible en 7 langues.',
+  keywords: ['télémédecine', 'téléconsultation', 'médecin en ligne', 'ordonnance numérique', 'santé numérique', 'telemedicine'],
   authors: [{ name: 'Medivio' }],
   creator: 'Medivio',
   publisher: 'Medivio',
@@ -33,21 +33,21 @@ export const metadata: Metadata = {
     locale: 'fr_FR',
     url: 'https://medivio.care',
     siteName: 'Medivio',
-    title: 'Medivio — Télémédecine augmentée par l\'IA',
-    description: 'Téléconsultation vidéo, ordonnances numériques, triage IA et suivi chronique. La télémédecine moderne, accessible à tous.',
+    title: 'Medivio — Télémédecine',
+    description: 'Téléconsultation vidéo, ordonnances numériques, préparation de consultation et suivi chronique. La télémédecine moderne, accessible à tous.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Medivio — Télémédecine augmentée par l\'IA',
+        alt: 'Medivio — Télémédecine',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Medivio — Télémédecine augmentée par l\'IA',
-    description: 'Téléconsultation vidéo, ordonnances numériques, triage IA et suivi chronique.',
+    title: 'Medivio — Télémédecine',
+    description: 'Téléconsultation vidéo, ordonnances numériques, préparation de consultation et suivi chronique.',
     images: ['/og-image.png'],
   },
   appleWebApp: {

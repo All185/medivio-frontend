@@ -28,7 +28,7 @@ export default function TriageFeaturePage() {
         <div className="absolute bottom-0 right-10 w-96 h-96 rounded-full opacity-10 blur-3xl" style={{background: 'linear-gradient(135deg, #2B5EF8, #009E88)'}} />
         <div className="max-w-3xl mx-auto relative z-10">
           <div className="inline-flex items-center gap-2 text-blue-700 text-xs font-bold px-4 py-2 rounded-full mb-6 bg-blue-50 border border-blue-100">
-            <img src="/icons/robot_full-removebg-preview.png" alt="" style={{width: 20, height: 20, objectFit: 'contain'}} />
+            <img src="/icons/notes_full-removebg.png" alt="" style={{width: 20, height: 20, objectFit: 'contain'}} />
             {t('triage_page.badge')}
           </div>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
@@ -49,7 +49,7 @@ export default function TriageFeaturePage() {
           <div className="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 bg-blue-600">
-                <img src="/icons/robot_full-removebg-preview.png" alt="" style={{width: 24, height: 24, objectFit: 'contain'}} />
+                <img src="/icons/notes_full-removebg.png" alt="" style={{width: 24, height: 24, objectFit: 'contain'}} />
               </div>
               <div className="bg-gray-50 rounded-2xl rounded-tl-none p-4 flex-1">
                 <p className="text-gray-700 text-sm">{t('triage_page.chat_bot_1')}</p>
@@ -63,7 +63,7 @@ export default function TriageFeaturePage() {
             </div>
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 bg-blue-600">
-                <img src="/icons/robot_full-removebg-preview.png" alt="" style={{width: 24, height: 24, objectFit: 'contain'}} />
+                <img src="/icons/notes_full-removebg.png" alt="" style={{width: 24, height: 24, objectFit: 'contain'}} />
               </div>
               <div className="bg-gray-50 rounded-2xl rounded-tl-none p-4 flex-1">
                 <div className="flex items-center gap-2 mb-2">
@@ -155,12 +155,9 @@ export default function TriageFeaturePage() {
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 items-center">
             <div className="order-2 md:order-1">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 max-w-xs">
                 {[
-                  { value: '< 30s', label: t('triage_page.stat1_label') },
-                  { value: '94%', label: t('triage_page.stat2_label') },
-                  { value: '24/7', label: t('triage_page.stat3_label') },
-                  { value: '100%', label: t('triage_page.stat4_label') },
+                  { value: '7', label: t('landing.stats_languages') },
                 ].map((stat, i) => (
                   <div key={i} className="rounded-2xl p-6 text-center bg-white border-2 border-blue-200 shadow-md">
                     <p className="text-3xl font-extrabold mb-1" style={{background: 'linear-gradient(135deg, #009E88, #2B5EF8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>{stat.value}</p>

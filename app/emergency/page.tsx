@@ -5,12 +5,8 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
-type Level = 'critical' | 'urgent' | 'standard' | null;
-
 interface Result {
-  level: Level;
-  recommendation: string;
-  call_samu: boolean;
+  status: string;
 }
 
 export default function EmergencyPage() {
@@ -19,27 +15,23 @@ export default function EmergencyPage() {
   const [pain, setPain] = useState(5);
   const [result, setResult] = useState<Result | null>(null);
   const [loading, setLoading] = useState(false);
-
-  const levelConfig = {
-    critical: { color: 'bg-red-600', label: t('emergency.level_critical'), border: 'border-red-600' },
-    urgent: { color: 'bg-orange-500', label: t('emergency.level_urgent'), border: 'border-orange-500' },
-    standard: { color: 'bg-green-500', label: t('emergency.level_standard'), border: 'border-green-500' },
-  };
+  const [error, setError] = useState('');
 
   async function handleSubmit() {
     if (!symptoms.trim()) return;
     setLoading(true);
+    setError('');
     try {
       const token = localStorage.getItem('access_token');
-      const user = JSON.parse(localStorage.getItem('user') || '{}');
-      const res = await fetch('/api/emergency/analyze', {
+      const res = await fetch('/api/emergency/request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ symptoms, pain_level: pain, patient_id: user.id || 'unknown' }),
+        body: JSON.stringify({ symptoms, pain_level: pain }),
       });
       if (!res.ok) throw new Error('API error');
-      const data = await res.json();
-      setResult(data);
+      setResult(await res.json());
+    } catch {
+      setError(t('emergency.error'));
     } finally {
       setLoading(false);
     }
@@ -66,6 +58,7 @@ export default function EmergencyPage() {
             </div>
             <p className="text-gray-500 mt-1">{t('emergency.subtitle')}</p>
           </div>
+          <a href="tel:15" className="block w-full bg-red-600 hover:bg-red-700 text-white text-center py-4 rounded-xl font-bold text-lg transition-colors mb-6">{t('emergency.call_samu')}</a>
           <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
             {!result ? (
               <div className="space-y-6">
@@ -84,19 +77,15 @@ export default function EmergencyPage() {
                 <button onClick={handleSubmit} disabled={loading || !symptoms.trim()} className="btn-primary w-full py-3 text-sm">
                   {loading ? t('emergency.analyzing') : t('emergency.submit')}
                 </button>
+                {error && <p className="text-sm text-red-600 text-center">{error}</p>}
                 <p className="text-xs text-center text-gray-400">{t('emergency.disclaimer')}</p>
               </div>
             ) : (
               <div className="space-y-5">
-                {result.level && (
-                  <div className={`rounded-xl border-2 ${levelConfig[result.level].border} p-5 text-center`}>
-                    <div className={`inline-block px-4 py-1 rounded-full text-white text-sm font-bold mb-3 ${levelConfig[result.level].color}`}>{levelConfig[result.level].label}</div>
-                    <p className="text-gray-700 text-sm">{result.recommendation}</p>
-                  </div>
-                )}
-                {result.call_samu && (
-                  <button onClick={() => window.location.href = 'tel:15'} className="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-xl font-bold text-lg transition-colors">{t('emergency.call_samu')}</button>
-                )}
+                <div className="rounded-xl border border-gray-200 p-5 text-center">
+                  <p className="font-semibold text-gray-900 mb-1">{t('emergency.sent_title')}</p>
+                  <p className="text-sm text-gray-600">{t('emergency.sent_desc')}</p>
+                </div>
                 <button onClick={() => setResult(null)} className="w-full border border-gray-300 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-50 transition-colors">{t('emergency.new_analysis')}</button>
               </div>
             )}

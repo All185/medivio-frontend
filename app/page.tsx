@@ -15,7 +15,7 @@ export default function RootPage() {
   const ctaAnim = useScrollAnimation();
 
   const FEATURES = [
-    { icon: '/icons/robot_full-removebg-preview.png', title: t('landing.feature_triage_title'), desc: t('landing.feature_triage_desc'), route: '/features/triage' },
+    { icon: '/icons/notes_full-removebg.png', title: t('landing.feature_triage_title'), desc: t('landing.feature_triage_desc'), route: '/features/triage' },
     { icon: '/icons/video_full-removebg.png', title: t('landing.feature_video_title'), desc: t('landing.feature_video_desc'), route: '/features/teleconsultation' },
     { icon: '/icons/medocs_full-removebg-preview.png', title: t('landing.feature_prescription_title'), desc: t('landing.feature_prescription_desc'), route: '/features/ordonnance' },
     { icon: '/icons/heart_full-removebg-preview.png', title: t('landing.feature_chronic_title'), desc: t('landing.feature_chronic_desc'), route: '/features/suivi-chronique' },
@@ -23,10 +23,7 @@ export default function RootPage() {
   ];
 
   const STATS = [
-    { value: '15+', label: t('landing.stats_modules') },
     { value: '7', label: t('landing.stats_languages') },
-    { value: '24/7', label: t('landing.stats_availability') },
-    { value: '100%', label: t('landing.stats_secure') },
   ];
 
   const WHY_DOCTORS = [
@@ -90,7 +87,7 @@ export default function RootPage() {
       </section>
 
       <section className="py-8 px-6 bg-white border-y border-gray-100">
-        <div ref={statsAnim.ref} className={`max-w-3xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center animate-on-scroll ${statsAnim.isVisible ? 'visible' : ''}`}>
+        <div ref={statsAnim.ref} className={`max-w-md mx-auto grid grid-cols-1 gap-8 text-center animate-on-scroll ${statsAnim.isVisible ? 'visible' : ''}`}>
           {STATS.map((stat, i) => (
             <div key={i}>
               <p className="text-4xl font-bold text-blue-600 mb-1">{stat.value}</p>
