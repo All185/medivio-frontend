@@ -56,17 +56,6 @@ export default function AboutPage() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">{t('about_page.section2_title')}</h2>
           <p className="text-gray-600 leading-relaxed mb-4 text-lg">{t('about_page.section2_p1')}</p>
           <p className="text-gray-600 leading-relaxed text-lg">{t('about_page.section2_p2')}</p>
-          <figure className="mt-10">
-            <Image
-              src="/images/chateau-dubuc.webp"
-              alt={t('about_page.origin_photo_alt')}
-              width={1280}
-              height={720}
-              sizes="(min-width: 768px) 768px, 100vw"
-              className="w-full h-auto rounded-2xl"
-            />
-            <figcaption className="text-sm text-gray-500 mt-3">Château Dubuc, La Trinité, Martinique</figcaption>
-          </figure>
         </div>
       </section>
 

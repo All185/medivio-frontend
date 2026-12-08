@@ -640,8 +640,7 @@
     "stats_modules": "Mòdil médical",
     "stats_secure": "Sékirizé",
     "why_subtitle": " ",
-    "why_title": "Poukwa chwazi Medivio ?",
-    "hero_photo_alt": "Baie Tartane lè solèy ka kouché, ponton an bwa épi pyé koko an lonbraj"
+    "why_title": "Poukwa chwazi Medivio ?"
   },
   "triage_page": {
     "badge": "Prépawé konsiltasyon mwen",
@@ -982,8 +981,7 @@
     "cta_title": "Ranjwenn Medivio",
     "cta_desc": "Ou sé pasyan ou proffèsionèl santé, Medivio fèt pou ou.",
     "cta_start": "Koumansé an gratwit",
-    "cta_contact": "Kontakté nou",
-    "origin_photo_alt": "Ruinn Château Dubuc ki ka gadé mangròv-la épi baie-la"
+    "cta_contact": "Kontakté nou"
   },
   "demande_acces": {
     "badge": "Aksè gratwit — 3 mwa",
